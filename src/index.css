@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Body background/text are controlled in Layout to support theme toggling */
+
+/* Strong dark-mode overrides to make the whole admin panel clearly dark when .dark class is present.
+   This maps commonly-used utility classes (bg-white, text-slate-800, borders) to dark equivalents
+   so existing Tailwind class usage across components will visually flip to dark theme immediately.
+*/
+
+/* Base docs */
+[data-theme="dark"], .dark {
+  /* Pure black / white theme variables */
+  --bg-default: #000000; /* pure black page background */
+  --panel-bg: #000000; /* panels, cards */
+  --muted-bg: #000000;
+  --text-primary: #ffffff; /* pure white text */
+  --text-muted: rgba(255,255,255,0.7);
+  --border: #1a1a1a;
+  /* Primary accent: in light mode use black, in dark mode use white for contrast */
+  --primary-500: #ffffff;
+  --primary-foreground: #000000;
+}
+
+/* Page-level */
+[data-theme="dark"] body, body[data-theme="dark"], .dark body, .dark {
+  background-color: var(--bg-default) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Panels / cards */
+.dark .bg-white, .dark .bg-slate-50 { background-color: var(--panel-bg) !important; }
+.dark .bg-slate-100 { background-color: var(--muted-bg) !important; }
+
+/* Text */
+.dark .text-slate-800, .dark .text-slate-700 { color: var(--text-primary) !important; }
+.dark .text-slate-600, .dark .text-slate-500 { color: var(--text-muted) !important; }
+
+/* Borders */
+.dark .border-slate-200, .dark .border-slate-100 { border-color: var(--border) !important; }
+
+/* Shadows (minimized on pure black) */
+.dark .shadow-lg { box-shadow: none !important; }
+
+/* Primary accent in dark mode: map to pure white */
+.dark .bg-primary-500 { background-color: var(--primary-500) !important; color: var(--primary-foreground) !important; }
+.dark .text-primary-600 { color: var(--primary-500) !important; }
+
+/* Inputs / selects */
+.dark input, .dark textarea, .dark select {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+.dark input::placeholder, .dark textarea::placeholder { color: rgba(255,255,255,0.5) !important; }
+
+/* Tables */
+.dark table thead, .dark .bg-slate-50 { background-color: #000000 !important; }
+.dark table td, .dark table th { border-color: var(--border) !important; }
+.dark tr:hover { background-color: rgba(255,255,255,0.03) !important; }
+
+/* Utility hover mappings where needed (escape colon) */
+.dark .hover\:bg-slate-100:hover { background-color: var(--muted-bg) !important; }
+.dark .hover\:bg-slate-50:hover { background-color: rgba(255,255,255,0.03) !important; }
+
+/* Ensure buttons with bg-slate-100 / bg-white adapt */
+.dark .bg-slate-100 { background-color: var(--muted-bg) !important; }
+.dark .text-slate-600 { color: var(--text-muted) !important; }
+
+/* Fallback for components that read data-theme on body/html */
+body[data-theme="dark"] .bg-white, html[data-theme="dark"] .bg-white { background-color: var(--panel-bg) !important; }
+
+/* Keep light mode defaults intact when not .dark (pure white / black) */
+[data-theme="light"] body, body[data-theme="light"] { background-color: #ffffff; color: #000000; }
+
+/* Light mode specifics to ensure pure white panels and black text */
+:root { --light-panel: #ffffff; --light-text: #000000; --light-muted: rgba(0,0,0,0.7); --light-border: #e5e7eb; }
+.bg-white { background-color: var(--light-panel) !important; }
+.text-slate-800, .text-slate-700 { color: var(--light-text) !important; }
+.text-slate-600, .text-slate-500 { color: var(--light-muted) !important; }
+.border-slate-200, .border-slate-100 { border-color: var(--light-border) !important; }
+
+/* Inputs / selects in light mode */
+input, textarea, select { background-color: var(--light-panel); color: var(--light-text); border-color: var(--light-border); }
+
+/* Header / sidebar specific: ensure they follow theme */
+body:not(.dark) header, body[data-theme="light"] header, header:not(.dark) { background-color: #ffffff !important; color: #000000 !important; }
+body:not(.dark) aside, body[data-theme="light"] aside, aside:not(.dark) { background-color: #ffffff !important; color: #000000 !important; }
+
+/* Accessibility: ensure links/buttons have sufficient contrast */
+.dark a, .dark button { color: var(--text-primary) !important; }
+body:not(.dark) a, body:not(.dark) button { color: var(--light-text) !important; }
+
+/* End of overrides */
+
+/* Accessibility: ensure links/buttons have sufficient contrast in dark mode */
+.dark a, .dark button { color: var(--text-primary) !important; }
+
+/* End of dark overrides */

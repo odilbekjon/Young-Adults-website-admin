@@ -1,0 +1,147 @@
+import { ResourceConfig } from "./types";
+
+export const coursesConfig: ResourceConfig = {
+  key: "courses",
+  title: "Kurslar",
+  singularTitle: "kurs",
+  searchPlaceholder: "Kurs nomi bo'yicha qidirish...",
+  columns: [
+    { key: "titleUz", label: "Nomi (UZ)" },
+    { key: "duration", label: "Davomiyligi" },
+    { key: "price", label: "Narxi" },
+    { key: "students", label: "O'quvchilar" },
+    { key: "isActive", label: "Faol" },
+  ],
+  fields: [
+    { name: "image", label: "Rasm", type: "image" },
+    { name: "titleUz", label: "Nomi (O'zbekcha)", type: "text", required: true },
+    { name: "titleRu", label: "Nomi (Ruscha)", type: "text" },
+    { name: "titleEn", label: "Nomi (Inglizcha)", type: "text" },
+    { name: "descriptionUz", label: "Qisqa tavsif (UZ)", type: "textarea" },
+    { name: "fullDescriptionUz", label: "To'liq tavsif (UZ)", type: "textarea" },
+    { name: "duration", label: "Davomiyligi", type: "text", placeholder: "masalan: 6 oy" },
+    { name: "time", label: "Dars vaqti", type: "text", placeholder: "masalan: 18:00 - 20:00" },
+    { name: "days", label: "Dars kunlari", type: "text", placeholder: "masalan: Dushanba, Chorshanba" },
+    { name: "students", label: "O'quvchilar soni", type: "number" },
+    { name: "modulesCount", label: "Modullar soni", type: "number" },
+    { name: "price", label: "Narxi", type: "text", placeholder: "masalan: 800,000 so'm/oy" },
+    { name: "forWhom", label: "Kimlar uchun (vergul bilan)", type: "tags" },
+    { name: "results", label: "Natijalar (vergul bilan)", type: "tags" },
+    { name: "tech", label: "Texnologiyalar (vergul bilan)", type: "tags" },
+    {
+      name: "modulesList",
+      label: "Modullar ro'yxati (JSON)",
+      type: "json",
+      helpText: 'Format: [{"title": "1-modul", "desc": "Tavsif"}]',
+    },
+    {
+      name: "faq",
+      label: "FAQ (JSON)",
+      type: "json",
+      helpText: 'Format: [{"q": "Savol", "a": "Javob"}]',
+    },
+    { name: "order", label: "Tartib raqami", type: "number" },
+    { name: "isActive", label: "Saytda ko'rinsin", type: "boolean" },
+  ],
+};
+
+export const teachersConfig: ResourceConfig = {
+  key: "teachers",
+  title: "O'qituvchilar",
+  singularTitle: "o'qituvchi",
+  searchPlaceholder: "Ism bo'yicha qidirish...",
+  columns: [
+    { key: "image", label: "Rasm" },
+    { key: "name", label: "Ism familiya" },
+    { key: "positionUz", label: "Lavozimi" },
+    { key: "isActive", label: "Faol" },
+  ],
+  fields: [
+    { name: "image", label: "Rasm", type: "image" },
+    { name: "name", label: "Ism familiya", type: "text", required: true },
+    { name: "positionUz", label: "Lavozimi (UZ)", type: "text" },
+    { name: "positionRu", label: "Lavozimi (RU)", type: "text" },
+    { name: "positionEn", label: "Lavozimi (EN)", type: "text" },
+    { name: "branchId", label: "Filiali", type: "select", optionsUrl: "/admin/branches" },
+    { name: "order", label: "Tartib raqami", type: "number" },
+    { name: "isActive", label: "Saytda ko'rinsin", type: "boolean" },
+  ],
+};
+
+export const branchesConfig: ResourceConfig = {
+  key: "branches",
+  title: "Filiallar",
+  singularTitle: "filial",
+  searchPlaceholder: "Filial nomi bo'yicha qidirish...",
+  columns: [
+    { key: "image", label: "Rasm" },
+    { key: "name", label: "Nomi" },
+    { key: "location", label: "Manzil" },
+    { key: "phone", label: "Telefon" },
+    { key: "rating", label: "Reyting" },
+    { key: "isActive", label: "Faol" },
+  ],
+  fields: [
+    { name: "image", label: "Rasm", type: "image" },
+    { name: "name", label: "Filial nomi", type: "text", required: true },
+    { name: "shortUz", label: "Qisqa tavsif (UZ)", type: "text" },
+    { name: "descUz", label: "To'liq tavsif (UZ)", type: "textarea" },
+    { name: "location", label: "Manzil", type: "text" },
+    { name: "workingHours", label: "Ish vaqti", type: "text", placeholder: "Dushanba - Shanba, 09:00 - 20:00" },
+    { name: "phone", label: "Telefon", type: "text" },
+    { name: "telegram", label: "Telegram havolasi", type: "text" },
+    { name: "students", label: "O'quvchilar soni (matn)", type: "text", placeholder: "masalan: 500+ o'quvchi" },
+    { name: "courses", label: "Kurslar nomlari (vergul bilan)", type: "tags" },
+    { name: "rating", label: "Reyting (0-5)", type: "number" },
+    { name: "order", label: "Tartib raqami", type: "number" },
+    { name: "isActive", label: "Saytda ko'rinsin", type: "boolean" },
+  ],
+};
+
+export const eventsConfig: ResourceConfig = {
+  key: "events",
+  title: "Tadbirlar",
+  singularTitle: "tadbir",
+  searchPlaceholder: "Tadbir nomi bo'yicha qidirish...",
+  columns: [
+    { key: "image", label: "Rasm" },
+    { key: "titleUz", label: "Nomi" },
+    { key: "location", label: "Manzil" },
+    { key: "eventDate", label: "Sana" },
+    { key: "isActive", label: "Faol" },
+  ],
+  fields: [
+    { name: "image", label: "Asosiy rasm", type: "image" },
+    { name: "titleUz", label: "Nomi (UZ)", type: "text", required: true },
+    { name: "titleRu", label: "Nomi (RU)", type: "text" },
+    { name: "titleEn", label: "Nomi (EN)", type: "text" },
+    { name: "descriptionUz", label: "Tavsif (UZ)", type: "textarea" },
+    { name: "location", label: "Manzil", type: "text" },
+    { name: "video", label: "Video URL", type: "text" },
+    { name: "gallery", label: "Galereya rasmlari (URL, vergul bilan)", type: "tags" },
+    { name: "eventDate", label: "Tadbir sanasi", type: "datetime" },
+    { name: "isActive", label: "Saytda ko'rinsin", type: "boolean" },
+  ],
+};
+
+export const countriesConfig: ResourceConfig = {
+  key: "countries",
+  title: "Xorijiy davlatlar",
+  singularTitle: "davlat",
+  searchPlaceholder: "Davlat nomi bo'yicha qidirish...",
+  columns: [
+    { key: "flag", label: "Bayroq" },
+    { key: "name", label: "Nomi" },
+    { key: "ielts", label: "IELTS talabi" },
+    { key: "isActive", label: "Faol" },
+  ],
+  fields: [
+    { name: "flag", label: "Bayroq rasmi", type: "image" },
+    { name: "name", label: "Davlat nomi", type: "text", required: true },
+    { name: "ielts", label: "IELTS talabi", type: "text", placeholder: "masalan: 6.0 - 6.5" },
+    { name: "descriptionUz", label: "Tavsif (UZ)", type: "textarea" },
+    { name: "documents", label: "Kerakli hujjatlar (vergul bilan)", type: "tags" },
+    { name: "order", label: "Tartib raqami", type: "number" },
+    { name: "isActive", label: "Saytda ko'rinsin", type: "boolean" },
+  ],
+};
